@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PL DIGITAL | Diseño Web y Desarrollo Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-950: #031220;
+      --navy-900: #072540;
+      --navy-800: #0b3358;
+      --teal-500: #00a99d;
+      --teal-400: #1ec8bc;
+      --teal-300: #78ebe2;
+      --text-light: #f4f9fd;
+      --text-muted: #b6cde0;
+      --glass-bg: rgba(9, 37, 64, 0.56);
+      --glass-card: rgba(11, 45, 78, 0.46);
+      --glass-border: rgba(120, 235, 226, 0.24);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 15% 15%, #0e3e68 0%, var(--navy-900) 48%, var(--navy-950) 100%);
+      color: var(--text-light);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Fondo animado de partículas y orbes */
+    #particles-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      z-index: 0;
+      pointer-events: none;
+      animation: drift 13s ease-in-out infinite alternate;
+    }
+
+    .orb-teal {
+      width: 380px;
+      height: 380px;
+      top: -90px;
+      right: -80px;
+      background: rgba(0, 169, 157, 0.24);
+    }
+
+    .orb-blue {
+      width: 440px;
+      height: 440px;
+      bottom: -130px;
+      left: -110px;
+      background: rgba(20, 102, 168, 0.34);
+      animation-delay: -6s;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, -25px) scale(1.08); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .orb { animation: none; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Transparencias glassmorphism */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 14px 36px rgba(2, 11, 22, 0.36);
+    }
+
+    .glass-card {
+      background: var(--glass-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(30, 200, 188, 0.55);
+      box-shadow: 0 18px 40px rgba(0, 169, 157, 0.14);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 14px;
+      z-index: 30;
+      margin: 14px auto 0;
+      max-width: 1160px;
+      padding: 10px 18px;
+      border-radius: 16px;
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-light);
+    }
+
+    .brand-logo-box {
+      height: 44px;
+      min-width: 44px;
+      padding: 4px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .logo-mark {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--navy-900);
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .logo-mark span {
+      color: var(--teal-500);
+    }
+
+    .brand-name {
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      font-size: 1.05rem;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--teal-300);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--teal-300);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid rgba(120, 235, 226, 0.32);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-light);
+      font-size: 1.2rem;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal-500), var(--teal-400));
+      color: var(--navy-950);
+      box-shadow: 0 8px 22px rgba(0, 169, 157, 0.32);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(30, 200, 188, 0.42);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-light);
+      border: 1px solid rgba(120, 235, 226, 0.32);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(0, 169, 157, 0.16);
+      border-color: var(--teal-300);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 36px;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--teal-300);
+      background: rgba(0, 169, 157, 0.15);
+      border: 1px solid rgba(120, 235, 226, 0.3);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.3vw, 3.3rem);
+      line-height: 1.12;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    h1 span {
+      color: var(--teal-400);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+      max-width: 58ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Imagen principal de código */
+    .showcase-stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .media-frame {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      background: rgba(4, 20, 36, 0.75);
+      min-height: 290px;
+    }
+
+    .media-frame img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-caption {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(4, 21, 38, 0.84);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(120, 235, 226, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--teal-300);
+    }
+
+    /* Secciones */
+    section {
+      padding: 44px 0;
+    }
+
+    .section-header {
+      margin-bottom: 26px;
+      max-width: 68ch;
+    }
+
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--teal-300);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: clamp(1.55rem, 3vw, 2.25rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .step-card, .sample-card, .maint-card {
+      padding: 22px;
+    }
+
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy-950);
+      background: var(--teal-400);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    /* Fotografía de páginas web dentro de las tarjetas de rubro */
+    .rubro-photo {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid rgba(120, 235, 226, 0.24);
+      display: block;
+      margin-bottom: 14px;
+      background: rgba(4, 20, 36, 0.75);
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card-text {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      margin-bottom: 14px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .feature-list li::before {
+      content: "• ";
+      color: var(--teal-400);
+      font-weight: 700;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--teal-300);
+      background: rgba(0, 169, 157, 0.14);
+      border: 1px solid rgba(120, 235, 226, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .select-rubro-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(120, 235, 226, 0.35);
+      background: rgba(0, 169, 157, 0.14);
+      color: var(--text-light);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .select-rubro-btn:hover {
+      background: var(--teal-400);
+      color: var(--navy-950);
+    }
+
+    /* Formulario */
+    .form-box {
+      padding: 28px;
+      border-radius: 22px;
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .form-side-info h3 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+
+    .form-side-info p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .info-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .info-list li {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(120, 235, 226, 0.16);
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--teal-300);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(120, 235, 226, 0.28);
+      background: rgba(4, 21, 38, 0.72);
+      color: var(--text-light);
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--teal-400);
+      box-shadow: 0 0 0 3px rgba(0, 169, 157, 0.2);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .status-box {
+      margin-top: 8px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(0, 169, 157, 0.16);
+      border: 1px solid var(--teal-400);
+      color: var(--text-light);
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .status-box.show {
+      display: block;
+    }
+
+    /* Frase de cierre profesional antes del footer */
+    .closing-quote {
+      position: relative;
+      margin: 18px 0 22px;
+      padding: 40px 32px;
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+      overflow: hidden;
+      background: linear-gradient(
+        145deg,
+        rgba(11, 51, 88, 0.72) 0%,
+        rgba(5, 25, 45, 0.84) 100%
+      );
+      border: 1px solid rgba(120, 235, 226, 0.28);
+    }
+
+    .closing-quote::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 220px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--teal-400), transparent);
+    }
+
+    .closing-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .closing-brand-badge .logo-mark {
+      font-size: 1.05rem;
+    }
+
+    .closing-brand-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--navy-900);
+      text-transform: uppercase;
+    }
+
+    .closing-quote blockquote {
+      position: relative;
+      font-size: clamp(1.08rem, 2vw, 1.42rem);
+      font-weight: 600;
+      line-height: 1.58;
+      letter-spacing: -0.01em;
+      color: var(--text-light);
+      max-width: 58ch;
+      margin: 2px auto 0;
+    }
+
+    footer {
+      margin-top: 16px;
+      padding: 24px 0 36px;
+      border-top: 1px solid rgba(120, 235, 226, 0.16);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    @media (max-width: 920px) {
+      .hero, .form-box, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .menu-toggle {
+        display: inline-flex;
+      }
+      nav {
+        display: none;
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 14px;
+        border-radius: 16px;
+        background: var(--glass-bg);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 14px 36px rgba(2, 11, 22, 0.45);
+      }
+      nav.open {
+        display: flex;
+      }
+      nav a {
+        padding: 10px 8px;
+        border-bottom: 1px solid rgba(120, 235, 226, 0.12);
+      }
+      nav a:last-child {
+        border-bottom: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .header-actions .btn {
+        padding: 10px 14px;
+        font-size: 0.85rem;
+      }
+      .closing-quote {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles-bg" aria-hidden="true"></canvas>
+  <div class="orb orb-teal" aria-hidden="true"></div>
+  <div class="orb orb-blue" aria-hidden="true"></div>
+
+  <header class="glass">
+    <div class="nav-wrap">
+      <a href="#inicio" class="brand">
+        <div class="brand-logo-box" aria-hidden="true">
+          <span class="logo-mark">P<span>L</span></span>
+        </div>
+        <div>
+          <div class="brand-name">PL DIGITAL</div>
+          <div class="brand-sub">Diseño Web • Desarrollo Digital</div>
+        </div>
+      </a>
+
+      <nav id="main-nav" aria-label="Navegación principal">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#ejemplos">Pruebas gratis</a>
+        <a href="#mantenimiento">Mantenimiento</a>
+        <a href="#pedir-prueba">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#pedir-prueba" class="btn btn-primary">Pedir prueba gratis</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="main-nav"
+        >☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="inicio">
+      <div>
+        <div class="badge">● PRUEBA WEB GRATIS ANTES DE CONTRATAR</div>
+        <h1>Tu futura página web, <span>probala gratis</span> a precio accesible</h1>
+        <p>
+          En <strong>PL DIGITAL</strong> primero nos contactás, armamos una prueba gratuita de cómo se vería tu sitio y, si te gusta, avanzamos con el desarrollo completo a un precio accesible.
+        </p>
+        <div class="hero-actions">
+          <a href="#pedir-prueba" class="btn btn-primary">Quiero mi prueba gratuita</a>
+          <a href="#ejemplos" class="btn btn-ghost">Ver tipos de web</a>
+        </div>
+      </div>
+
+      <div class="showcase-stack">
+        <div class="media-frame">
+          <img
+            src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80"
+            alt="Código de desarrollo web en pantalla"
+            onerror="applyFallbackVisual(this, 'code')"
+          />
+          <div class="media-caption">
+            <span>&lt;PLDigital /&gt; desarrollo web a medida</span>
+            <span>ONLINE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-funciona">
+      <div class="section-header">
+        <span class="section-tag">// Proceso simple</span>
+        <h2>¿Cómo trabajamos?</h2>
+        <p class="section-desc">
+          Queremos que veas una muestra real de tu futura página web antes de tomar una decisión.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="glass-card step-card">
+          <div class="step-num">01</div>
+          <h3 class="card-title">Nos contactás</h3>
+          <p class="card-text">
+            Nos contás sobre tu negocio, qué querés ofrecer y qué estilo te gustaría tener.
+          </p>
+        </article>
+
+        <article class="glass-card step-card">
+          <div class="step-num">02</div>
+          <h3 class="card-title">Hacemos tu prueba gratis</h3>
+          <p class="card-text">
+            Preparamos una prueba inicial gratuita para que mires cómo se vería tu sitio en pantalla.
+          </p>
+        </article>
+
+        <article class="glass-card step-card">
+          <div class="step-num">03</div>
+          <h3 class="card-title">Lo hacemos a precio accesible</h3>
+          <p class="card-text">
+            Si te convence la muestra, terminamos el proyecto a un precio accesible y claro.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="ejemplos">
+      <div class="section-header">
+        <span class="section-tag">// Rubros frecuentes</span>
+        <h2>Elegí un tipo de página para tu prueba</h2>
+        <p class="section-desc">
+          Tocá el botón del modelo que más se acerque a lo que necesitás y se completa en el formulario.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="glass-card sample-card">
+          <span class="tag-pill">SERVICIOS Y NEGOCIOS</span>
+          <img
+            class="rubro-photo"
+            src="https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=800&q=80"
+            alt="Diseño de página web de servicios en pantalla"
+            onerror="applyFallbackVisual(this, 'servicios')"
+          />
+          <h3 class="card-title">Página de Servicios</h3>
+          <p class="card-text">
+            Ideal para presentar lo que hacés, generar confianza y recibir consultas rápidas.
+          </p>
+          <button type="button" class="select-rubro-btn" onclick="seleccionarRubro('Página de Servicios')">
+            Pedir prueba de Servicios
+          </button>
+        </article>
+
+        <article class="glass-card sample-card">
+          <span class="tag-pill">PRODUCTOS Y CATÁLOGO</span>
+          <img
+            class="rubro-photo"
+            src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80"
+            alt="Interfaz web de catálogo y diseño visual en computadora"
+            onerror="applyFallbackVisual(this, 'catalogo')"
+          />
+          <h3 class="card-title">Catálogo Web</h3>
+          <p class="card-text">
+            Mostrá tus productos, categorías y novedades de forma ordenada y fácil de consultar.
+          </p>
+          <button type="button" class="select-rubro-btn" onclick="seleccionarRubro('Catálogo Web')">
+            Pedir prueba de Catálogo
+          </button>
+        </article>
+
+        <article class="glass-card sample-card">
+          <span class="tag-pill">MARCA Y PRESENTACIÓN</span>
+          <img
+            class="rubro-photo"
+            src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80"
+            alt="Desarrollo de sitio web institucional en notebook"
+            onerror="applyFallbackVisual(this, 'marca')"
+          />
+          <h3 class="card-title">Sitio Institucional / Marca</h3>
+          <p class="card-text">
+            Dale presencia online a tu marca, proyecto o emprendimiento con una imagen prolija.
+          </p>
+          <button type="button" class="select-rubro-btn" onclick="seleccionarRubro('Sitio Institucional / Marca')">
+            Pedir prueba de Marca
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Planes de mantenimiento -->
+    <section id="mantenimiento">
+      <div class="section-header">
+        <span class="section-tag">// Continuidad y soporte</span>
+        <h2>Planes de mantenimiento para tu página</h2>
+        <p class="section-desc">
+          Tu sitio no queda abandonado cuando se publica: contamos con planes de mantenimiento para mantenerlo al día y funcionando bien.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="glass-card maint-card">
+          <span class="tag-pill">PLAN ESENCIAL</span>
+          <h3 class="card-title">Mantenimiento Base</h3>
+          <p class="card-text">
+            Pensado para páginas informativas o landings que necesitan estabilidad continua.
+          </p>
+          <ul class="feature-list">
+            <li>Revisión periódica de funcionamiento</li>
+            <li>Control de enlaces y formularios</li>
+            <li>Respaldos y soporte básico</li>
+          </ul>
+          <button type="button" class="select-rubro-btn" onclick="seleccionarMantenimiento('Plan Mantenimiento Base')">
+            Consultar Plan Base
+          </button>
+        </article>
+
+        <article class="glass-card maint-card">
+          <span class="tag-pill">PLAN CRECIMIENTO</span>
+          <h3 class="card-title">Actualización Mensual</h3>
+          <p class="card-text">
+            Ideal si movés promos, precios, fotos o novedades de tu negocio todos los meses.
+          </p>
+          <ul class="feature-list">
+            <li>Cambios de textos, imágenes y precios</li>
+            <li>Ajustes visuales y mejoras menores</li>
+            <li>Soporte ágil por consulta</li>
+          </ul>
+          <button type="button" class="select-rubro-btn" onclick="seleccionarMantenimiento('Plan Actualización Mensual')">
+            Consultar Actualización Mensual
+          </button>
+        </article>
+
+        <article class="glass-card maint-card">
+          <span class="tag-pill">PLAN A MEDIDA</span>
+          <h3 class="card-title">Soporte y Evolución</h3>
+          <p class="card-text">
+            Para proyectos que suman secciones, campañas o nuevas funciones con el tiempo.
+          </p>
+          <ul class="feature-list">
+            <li>Acompañamiento continuo del sitio</li>
+            <li>Incorporación de nuevas secciones</li>
+            <li>Optimización de velocidad y uso</li>
+          </ul>
+          <button type="button" class="select-rubro-btn" onclick="seleccionarMantenimiento('Plan Soporte y Evolución')">
+            Consultar Soporte a Medida
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <section id="pedir-prueba">
+      <div class="glass form-box">
+        <div class="form-side-info">
+          <span class="section-tag">// Contacto</span>
+          <h3>Pedí tu prueba gratuita</h3>
+          <p>
+            Completá los datos y contanos brevemente qué necesitás. Coordinamos tu prueba gratuita, te pasamos opciones a precio accesible y te contamos sobre nuestros planes de mantenimiento.
+          </p>
+          <ul class="info-list">
+            <li><strong>Sin compromiso:</strong> primero ves la prueba gratuita.</li>
+            <li><strong>Precio accesible:</strong> pensado para crecer paso a paso.</li>
+            <li><strong>Mantenimiento opcional:</strong> para tener tu web siempre al día.</li>
+          </ul>
+        </div>
+
+        <form id="prueba-form">
+          <div class="form-row">
+            <div>
+              <label for="nombre">Nombre</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
+            </div>
+            <div>
+              <label for="contacto">WhatsApp o Correo</label>
+              <input type="text" id="contacto" name="contacto" placeholder="Tu teléfono o email" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="negocio">Negocio o proyecto</label>
+              <input type="text" id="negocio" name="negocio" placeholder="Nombre de tu negocio" required />
+            </div>
+            <div>
+              <label for="tipo-web">Tipo de página</label>
+              <select id="tipo-web" name="tipo-web">
+                <option value="Página de Servicios">Página de Servicios</option>
+                <option value="Catálogo Web">Catálogo Web</option>
+                <option value="Sitio Institucional / Marca">Sitio Institucional / Marca</option>
+                <option value="A definir juntos">A definir juntos</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="plan-mant">Interés en mantenimiento</label>
+            <select id="plan-mant" name="plan-mant">
+              <option value="Por definir al ver la prueba">Por definir al ver la prueba</option>
+              <option value="Plan Mantenimiento Base">Plan Mantenimiento Base</option>
+              <option value="Plan Actualización Mensual">Plan Actualización Mensual</option>
+              <option value="Plan Soporte y Evolución">Plan Soporte y Evolución</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="mensaje">¿Qué te gustaría mostrar en tu web?</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Contanos brevemente tu idea..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Solicitar prueba gratuita</button>
+
+          <div class="status-box" id="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Frase final profesional -->
+    <section class="glass closing-quote" aria-label="Por qué elegirnos">
+      <div class="closing-brand-badge" aria-hidden="true">
+        <span class="logo-mark">P<span>L</span></span>
+        <span class="closing-brand-text">PL Digital</span>
+      </div>
+
+      <blockquote>
+        “Con PL DIGITAL, tener tu propia página web deja de ser un gasto y se convierte en una oportunidad para crecer. Conocé tu diseño antes de pagar y disfrutá de un servicio accesible, personalizado y con respaldo continuo.”
+      </blockquote>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-flex">
+      <div><strong>PL DIGITAL</strong> — Diseño Web, Desarrollo Digital y Mantenimiento.</div>
+    </div>
+  </footer>
+
+  <script>
+    function escapeHtml(value) {
+      const div = document.createElement('div');
+      div.textContent = value;
+      return div.innerHTML;
+    }
+
+    function applyFallbackVisual(imgEl, mode) {
+      imgEl.onerror = null;
+      const labels = {
+        code: ['&lt;PL DIGITAL /&gt;', 'DESARROLLO WEB'],
+        servicios: ['WEB SERVICIOS', 'DISEÑO EN PANTALLA'],
+        catalogo: ['CATÁLOGO WEB', 'MAQUETA DIGITAL'],
+        marca: ['SITIO INSTITUCIONAL', 'DISEÑO WEB']
+      };
+      const [top, bottom] = labels[mode] || ['PL DIGITAL', 'WEB'];
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#072540"/>
+              <stop offset="100%" stop-color="#00a99d"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="400" fill="url(#g)"/>
+          <rect x="60" y="55" width="680" height="290" rx="18" fill="#041526" fill-opacity="0.78" stroke="#78ebe2" stroke-opacity="0.4"/>
+          <text x="100" y="175" fill="#78ebe2" font-family="monospace" font-size="42" font-weight="bold">${top}</text>
+          <text x="100" y="235" fill="#f4f9fd" font-family="sans-serif" font-size="24">${bottom}</text>
+        </svg>`;
+      imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    // Menú móvil
+    const menuToggle = document.getElementById('menu-toggle');
+    const mainNav = document.getElementById('main-nav');
+
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => {
+        const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+        menuToggle.setAttribute('aria-expanded', String(!expanded));
+        mainNav.classList.toggle('open');
+      });
+
+      mainNav.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          mainNav.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    function seleccionarRubro(rubro) {
+      const select = document.getElementById('tipo-web');
+      if (select) select.value = rubro;
+      const target = document.getElementById('pedir-prueba');
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+      const nombre = document.getElementById('nombre');
+      if (nombre) setTimeout(() => nombre.focus(), 350);
+    }
+
+    function seleccionarMantenimiento(plan) {
+      const selectPlan = document.getElementById('plan-mant');
+      if (selectPlan) selectPlan.value = plan;
+      const target = document.getElementById('pedir-prueba');
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+      const nombre = document.getElementById('nombre');
+      if (nombre) setTimeout(() => nombre.focus(), 350);
+    }
+
+    const form = document.getElementById('prueba-form');
+    const statusBox = document.getElementById('form-status');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const negocio = document.getElementById('negocio').value.trim();
+      const tipo = document.getElementById('tipo-web').value;
+      const plan = document.getElementById('plan-mant').value;
+
+      statusBox.classList.add('show');
+      statusBox.innerHTML =
+        `<strong>¡Listo, ${escapeHtml(nombre)}!</strong> Se preparó el pedido de prueba gratuita para ` +
+        `<strong>${escapeHtml(negocio)}</strong> (${escapeHtml(tipo)} · ${escapeHtml(plan)}). ` +
+        `Podés conectar este envío a tu WhatsApp o a un archivo PHP/correo cuando lo subas a tu servidor.`;
+    });
+
+    const canvas = document.getElementById('particles-bg');
+    const ctx = canvas.getContext('2d');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let width, height, particles;
+
+    function initCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      const count = Math.min(70, Math.floor((width * height) / 22000));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.65,
+        vy: (Math.random() - 0.5) * 0.65,
+        r: Math.random() * 2.2 + 1
+      }));
+    }
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        if (!prefersReducedMotion) {
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(120, 235, 226, 0.55)';
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dx = p.x - q.x;
+          const dy = p.y - q.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 135) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(30, 200, 188, ${0.18 * (1 - dist / 135)})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      if (!prefersReducedMotion) {
+        requestAnimationFrame(drawParticles);
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      initCanvas();
+      if (prefersReducedMotion) drawParticles();
+    });
+    initCanvas();
+    drawParticles();
+  </script>
+</body>
+</html>
